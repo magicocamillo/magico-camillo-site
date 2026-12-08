@@ -210,7 +210,29 @@ className="h-[650px] w-full object-contain bg-black transition-all duration-500"
               ))}
             </ul>
           </div>
-                    <div className="mt-10 flex flex-wrap gap-5">
+          <div className="mt-10 flex flex-wrap gap-5">
+            {product.externalUrl ? (
+              <a
+                href={product.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  rounded-full
+                  bg-[#d4af37]
+                  px-10
+                  py-5
+                  font-bold
+                  text-black
+                  transition-all
+                  duration-300
+                  hover:scale-105
+                  hover:shadow-[0_0_40px_rgba(212,175,55,0.35)]
+                "
+              >
+                {product.externalLabel ?? "Acquista"}
+              </a>
+            ) : (
+              <>
             <button
               type="button"
               onClick={handleAdd}
@@ -247,10 +269,13 @@ className="h-[650px] w-full object-contain bg-black transition-all duration-500"
             >
               Vai al carrello
             </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
 
+      {!product.externalUrl && (
       <section className="mx-auto mt-28 max-w-screen-2xl">
         <div className="rounded-[40px] border border-white/10 bg-white/5 p-8 sm:p-12">
           <h2 className="text-4xl font-semibold">
@@ -301,6 +326,7 @@ className="h-[650px] w-full object-contain bg-black transition-all duration-500"
           </div>
         </div>
       </section>
-          </main>
+      )}
+    </main>
   );
 }

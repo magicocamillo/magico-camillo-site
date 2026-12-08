@@ -10,9 +10,42 @@ export interface Product {
   features: string[];
   featured?: boolean;
   video?: string;
+  /** Link esterno per l'acquisto (es. Amazon): al posto del carrello. */
+  externalUrl?: string;
+  /** Testo del pulsante per l'acquisto esterno. */
+  externalLabel?: string;
+  /** "contain" per immagini verticali (copertine) da non ritagliare. */
+  imageFit?: "cover" | "contain";
 }
 
 export const products: Product[] = [
+  {
+    id: "il-cappello-giusto",
+    name: "Il cappello giusto",
+    category: "Libri",
+    price: 15.5,
+    image: "/images/products/il-cappello-giusto-1.jpg",
+    images: [
+      "/images/products/il-cappello-giusto-1.jpg",
+      "/images/products/il-cappello-giusto-2.jpg",
+    ],
+    imageFit: "contain",
+    externalUrl: "https://www.amazon.it/dp/B0HT866NNT",
+    externalLabel: "Acquista su Amazon",
+    shortDescription:
+      "Pomeriggi alla ricerca di se stessi. Cappello non incluso. Il nuovo libro del Magico Camillo: un racconto e un manuale insieme.",
+    description:
+      "Un bambino curioso, un vecchio burbero che costruisce bauli e una porta sempre socchiusa. Tra trucioli, merende e domande infinite, il vecchio racconta come si diventa un mago che fa ridere. Ma soprattutto racconta come si trova il proprio cappello: quello giusto, che non si compra in nessun negozio. Un racconto, un manuale e una cassetta degli attrezzi insieme: il personaggio, la voce, il pubblico, la musica e le luci, magie spiegate passo passo, compiti da fare con grandi e piccoli. E un mistero nascosto tra le pagine. Per chi sogna un palco, per chi ci sale già, e per chi sente che non è mai troppo tardi per cambiare strada.",
+    features: [
+      "Libro cartaceo, copertina flessibile",
+      "250 pagine, formato 15,2 × 22,9 cm",
+      "Racconto e manuale di magia comica insieme",
+      "Magie spiegate passo passo, con disegni",
+      "Disponibile su Amazon",
+    ],
+    featured: true,
+  },
+
   {
     id: "bauletto-magico",
     name: "Bauletto Magico",

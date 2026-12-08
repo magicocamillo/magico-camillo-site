@@ -22,7 +22,7 @@ export default function ProductJsonLd({ product, path }: ProductJsonLdProps) {
     },
     offers: {
       "@type": "Offer",
-      url: `${siteUrl}${path}`,
+      url: product.externalUrl ?? `${siteUrl}${path}`,
       priceCurrency: "EUR",
       price: product.price.toFixed(2),
       availability: "https://schema.org/InStock",

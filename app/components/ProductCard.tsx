@@ -65,7 +65,9 @@ export default function ProductCard({ product }: Props) {
           alt={product.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className={`${
+            product.imageFit === "contain" ? "object-contain" : "object-cover"
+          } transition-transform duration-700 group-hover:scale-105`}
         />
       </Link>
 
@@ -102,47 +104,74 @@ export default function ProductCard({ product }: Props) {
         </div>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <button
-            type="button"
-            onClick={handleAdd}
-            className="
-              flex
-              flex-1
-              items-center
-              justify-center
-              gap-3
-              rounded-full
-              bg-[#d4af37]
-              px-6
-              py-4
-              font-bold
-              text-black
-              transition-all
-              duration-300
-              hover:scale-[1.03]
-              hover:bg-[#e5c24d]
-            "
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className="h-5 w-5"
+          {product.externalUrl ? (
+            <a
+              href={product.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                flex
+                flex-1
+                items-center
+                justify-center
+                gap-3
+                rounded-full
+                bg-[#d4af37]
+                px-6
+                py-4
+                font-bold
+                text-black
+                transition-all
+                duration-300
+                hover:scale-[1.03]
+                hover:bg-[#e5c24d]
+              "
             >
-              <path
-                d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H7"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              {product.externalLabel ?? "Acquista"}
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={handleAdd}
+              className="
+                flex
+                flex-1
+                items-center
+                justify-center
+                gap-3
+                rounded-full
+                bg-[#d4af37]
+                px-6
+                py-4
+                font-bold
+                text-black
+                transition-all
+                duration-300
+                hover:scale-[1.03]
+                hover:bg-[#e5c24d]
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="h-5 w-5"
+              >
+                <path
+                  d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H7"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
 
-              <circle cx="10" cy="20" r="1" fill="currentColor" />
-              <circle cx="18" cy="20" r="1" fill="currentColor" />
-            </svg>
+                <circle cx="10" cy="20" r="1" fill="currentColor" />
+                <circle cx="18" cy="20" r="1" fill="currentColor" />
+              </svg>
 
-            Aggiungi
-          </button>
+              Aggiungi
+            </button>
+          )}
 
           <Link
             href={productLink}
