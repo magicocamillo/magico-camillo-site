@@ -1,23 +1,30 @@
-import Hero from "./components/Hero";
+import HomeHero from "./components/home/HomeHero";
+import HomeStats from "./components/home/HomeStats";
+import KitMagiaShowcase from "./components/home/KitMagiaShowcase";
+import ExperienceParallax from "./components/home/ExperienceParallax";
 import JourneySection from "./components/JourneySection";
-import Experience from "./components/Experience";
 import WhyChooseMe from "./components/WhyChooseMe";
 import MagicPreviewSection from "./components/MagicPreviewSection";
 import MagicMomentsSection from "./components/MagicMomentsSection";
 import CollaborationsSection from "./components/CollaborationsSection";
-import KitMagiaHomeSection from "./components/KitMagiaHomeSection";
 
 export default function Home() {
   return (
     <main className="bg-black text-white">
 
-      <Hero />
+      {/* FASE 1 — nuova apertura (parallasse: HomeHero ed ExperienceParallax) */}
 
-      <KitMagiaHomeSection />
+      <HomeHero />
+
+      <HomeStats />
+
+      <KitMagiaShowcase />
+
+      <ExperienceParallax />
+
+      {/* Sezioni esistenti */}
 
       <JourneySection />
-
-      <Experience />
 
       <WhyChooseMe />
 
