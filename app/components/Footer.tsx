@@ -133,19 +133,39 @@ export default function Footer() {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-4 text-sm text-white/70">
-            <a className="transition hover:text-[#d4af37]" href="#">
+            <a
+              className="transition hover:text-[#d4af37]"
+              href="https://facebook.com/magicocamillo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Facebook
             </a>
 
-            <a className="transition hover:text-[#d4af37]" href="#">
+            <a
+              className="transition hover:text-[#d4af37]"
+              href="https://instagram.com/magicocamillo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Instagram
             </a>
 
-            <a className="transition hover:text-[#d4af37]" href="#">
+            <a
+              className="transition hover:text-[#d4af37]"
+              href="https://youtube.com/@magicocamillo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               YouTube
             </a>
 
-            <a className="transition hover:text-[#d4af37]" href="#">
+            <a
+              className="transition hover:text-[#d4af37]"
+              href="https://tiktok.com/@magicocamillo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               TikTok
             </a>
           </div>

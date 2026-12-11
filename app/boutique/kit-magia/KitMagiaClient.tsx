@@ -1,11 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { addToCart } from "../../data/carts";
 import { Product, products } from "../../data/products";
 
 const kitMagia = products.find(
   (item) => item.id === "kit-magia"
+);
+
+const suonoDelleCose = products.find(
+  (item) => item.id === "il-suono-delle-cose"
 );
 
 export default function KitMagiaClient() {
@@ -237,6 +242,43 @@ function KitMagiaContent({
             Consigliato dai 5 ai 200 anni.
           </p>
         </section>
+        {suonoDelleCose && (
+          <section className="mt-24 rounded-[40px] border border-white/10 bg-white/5 p-6 sm:p-8 lg:p-12">
+            <p className="text-center uppercase tracking-[0.45em] text-[#d4af37] sm:text-left">
+              Ti potrebbe piacere anche
+            </p>
+
+            <Link
+              href="/boutique/il-suono-delle-cose"
+              className="mt-8 flex flex-col items-center gap-6 text-center transition sm:flex-row sm:text-left"
+            >
+              <img
+                src={suonoDelleCose.image}
+                alt="Copertina del libro Il suono delle cose"
+                loading="lazy"
+                className="h-40 w-40 shrink-0 rounded-3xl border border-white/10 object-cover"
+              />
+
+              <div className="flex-1">
+                <h2 className="text-3xl font-bold lg:text-4xl">
+                  Il suono delle cose
+                </h2>
+
+                <p className="mt-2 text-xl italic text-[#d4af37]">
+                  Il libro con le bolle che non scoppiano
+                </p>
+
+                <p className="mt-4 text-3xl font-black text-white">
+                  {formatPrice(suonoDelleCose.price)}
+                </p>
+              </div>
+
+              <span className="flex min-h-[52px] items-center justify-center rounded-full border border-[#d4af37] px-8 py-4 uppercase tracking-[0.18em] text-[#d4af37] transition hover:bg-[#d4af37]/10">
+                Scopri il libro
+              </span>
+            </Link>
+          </section>
+        )}
       </section>
     </main>
   );
