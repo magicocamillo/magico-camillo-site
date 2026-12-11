@@ -49,7 +49,8 @@ export default function VintageTvPlayer({
     const fps = intensify ? 24 : 12;
     const interval = 1000 / fps;
     let lastDraw = 0;
-    let frameId: number;
+    let frameId = 0;
+    let visible = false;
 
     const draw = (time: number) => {
       if (time - lastDraw >= interval) {
@@ -65,12 +66,20 @@ export default function VintageTvPlayer({
         }
         ctx.putImageData(imageData, 0, 0);
       }
-      frameId = requestAnimationFrame(draw);
+      frameId = visible ? requestAnimationFrame(draw) : 0;
     };
 
-    frameId = requestAnimationFrame(draw);
+    // La neve si anima solo quando il televisore è visibile sullo schermo
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frameId) frameId = requestAnimationFrame(draw);
+    });
+    observer.observe(canvas);
 
-    return () => cancelAnimationFrame(frameId);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frameId);
+    };
   }, [state, intensify]);
 
   const handlePlay = async () => {
@@ -78,12 +87,17 @@ export default function VintageTvPlayer({
 
     const video = videoRef.current;
 
+    // Il video non si scarica finché non si preme play: l'indirizzo viene
+    // assegnato qui, dentro il tocco/clic, prima di play() (iPhone/Safari).
+    if (video && !video.getAttribute("src")) {
+      video.src = src;
+    }
+
     setState("tuning");
     setIntensify(true);
 
     if (video) {
       try {
-        video.currentTime = 0;
         video.muted = true;
         await video.play();
       } catch (err) {
@@ -161,11 +175,10 @@ export default function VintageTvPlayer({
 
               <video
                 ref={videoRef}
-                src={src}
-                poster={poster}
+                poster={state === "idle" ? undefined : poster}
                 playsInline
                 controls={state === "playing"}
-                preload="auto"
+                preload="none"
                 onEnded={handleEnded}
                 className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
                   state === "playing" ? "opacity-100" : "opacity-0"

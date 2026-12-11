@@ -1,21 +1,31 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
+
+const VIDEO_SRC = "/video/viaggio-andalo.mp4";
 
 export default function JourneySection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
+  const [started, setStarted] = useState(false);
+
+  // Il video non si scarica finché non si preme play: l'indirizzo viene
+  // assegnato qui, dentro il tocco/clic, e play() parte subito dopo
+  // (necessario su iPhone/Safari per avviare la riproduzione).
   const startVideo = async () => {
     const video = videoRef.current;
     if (!video) return;
 
+    if (!video.getAttribute("src")) {
+      video.src = VIDEO_SRC;
+    }
+
+    setStarted(true);
+
     try {
-      video.currentTime = 0;
-
-      // iPhone richiede che il video sia pronto
       await video.play();
-
       setPlaying(true);
     } catch (e) {
       console.error(e);
@@ -41,7 +51,7 @@ export default function JourneySection() {
           <p className="mt-8 text-lg leading-8 text-white/70">
             Centinaia di chilometri, montagne, Family Hotel,
             teatri e piazze. Ogni viaggio rappresenta il primo
-            passo per regalare un'esperienza indimenticabile
+            passo per regalare un&apos;esperienza indimenticabile
             a bambini e famiglie.
           </p>
 
@@ -51,21 +61,31 @@ export default function JourneySection() {
 
           <video
             ref={videoRef}
-            className="block w-full"
-            src="/video/viaggio-andalo.mp4"
-            poster="/images/camillo/poster-video.jpg"
+            className="block aspect-video w-full bg-black"
             playsInline
-            controls={playing}
-            preload="auto"
+            controls={started}
+            preload="none"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)}
           />
 
-          {!playing && (
+          {/* ANTEPRIMA (immagine ottimizzata, sparisce quando parte il video) */}
+          {!started && (
+            <Image
+              src="/images/camillo/poster-video.jpg"
+              alt="Magico Camillo seduto sulla valigia in un prato di montagna"
+              fill
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="object-cover"
+            />
+          )}
+
+          {!started && (
             <button
               type="button"
               onClick={startVideo}
+              aria-label="Guarda il video Il viaggio verso la magia"
               className="absolute inset-0 z-10 flex items-center justify-center bg-black/35"
             >
               <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white/90 text-5xl text-black transition hover:scale-110">
