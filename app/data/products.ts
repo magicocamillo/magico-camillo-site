@@ -110,9 +110,9 @@ export const products: Product[] = [
       "/images/products/suono-delle-cose-5.png",
     ],
     shortDescription:
-      "Libro illustrato con audiostoria e contenuti interattivi.",
+      "Il libro con le bolle che non scoppiano, per ascoltare, immaginare e sognare.",
     description:
-      "Il suono delle cose è un libro illustrato creato da Magico Camillo con audiostoria, canzoni e attività dedicate ai bambini.",
+      "Il suono delle cose è il libro con le bolle che non scoppiano: un libro illustrato creato da Magico Camillo con audiostoria, canzoni e attività dedicate ai bambini.",
     features: [
       "Libro illustrato",
       "Audiostoria",

@@ -10,14 +10,14 @@ import BookAuthors from "../../components/book/BookAuthors";
 import BookFinalCTA from "../../components/book/BookFinalCTA";
 
 export const metadata: Metadata = {
-  title: "Il suono delle cose — Libro illustrato",
+  title: "Il suono delle cose — Il libro con le bolle che non scoppiano",
   description:
-    "Il suono delle cose è il libro illustrato di Magico Camillo con audiostoria, due canzoni originali e contenuti interattivi dedicati ai bambini.",
+    "Il suono delle cose è il libro con le bolle che non scoppiano: libro illustrato di Magico Camillo con audiostoria, due canzoni originali e contenuti interattivi per bambini.",
   alternates: { canonical: "/boutique/il-suono-delle-cose" },
   openGraph: {
-    title: "Il suono delle cose — Libro illustrato | Magico Camillo",
+    title: "Il suono delle cose — Il libro con le bolle che non scoppiano | Magico Camillo",
     description:
-      "Il suono delle cose è il libro illustrato di Magico Camillo con audiostoria, due canzoni originali e contenuti interattivi dedicati ai bambini.",
+      "Il suono delle cose è il libro con le bolle che non scoppiano: libro illustrato di Magico Camillo con audiostoria, due canzoni originali e contenuti interattivi per bambini.",
     url: "/boutique/il-suono-delle-cose",
     images: [{ url: "/images/products/suono-delle-cose-1.jpg", alt: "Il suono delle cose - libro illustrato" }],
   },

@@ -80,6 +80,10 @@ export default function BookHero({ product }: Props) {
             Il suono delle cose
           </h1>
 
+          <p className="mt-4 text-2xl italic text-[#d4af37]">
+            Il libro con le bolle che non scoppiano
+          </p>
+
           <p className="mt-6 text-2xl text-white/70">
             Un progetto di
           </p>
