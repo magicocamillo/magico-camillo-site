@@ -16,7 +16,7 @@ function formatPrice(value: number) {
   }).format(value);
 }
 
-const highlights = ["11 veri giochi", "Video istruzioni incluse", "Dai 5 anni"];
+const highlights = ["10 veri giochi", "Video istruzioni incluse", "Dai 5 anni"];
 
 export default function KitMagiaShowcase() {
   const kit = products.find((p) => p.id === "kit-magia");
@@ -54,7 +54,7 @@ export default function KitMagiaShowcase() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-white/70 sm:text-xl sm:leading-9">
-            Undici veri oggetti per imparare giochi di magia, sorprendere
+            Dieci veri giochi di magia per imparare, sorprendere
             parenti e amici e preparare il primo piccolo spettacolo.
           </p>
         </Reveal>
@@ -107,7 +107,7 @@ export default function KitMagiaShowcase() {
               href="/boutique/kit-magia"
               className="flex min-h-[56px] items-center justify-center rounded-full border border-[#d4af37] px-9 uppercase tracking-[0.16em] text-[#d4af37] transition-colors duration-300 hover:bg-[#d4af37]/10"
             >
-              Scopri gli 11 giochi
+              Scopri i 10 giochi
             </Link>
           </div>
         </Reveal>

@@ -117,7 +117,7 @@ function KitMagiaContent({
             </p>
 
             <p className="mt-10 text-xl leading-9 text-white/70">
-              Undici veri oggetti diversi per imparare giochi di magia,
+              Dieci veri giochi di magia per imparare,
               sorprendere parenti e amici e preparare il tuo primo piccolo
               spettacolo.
             </p>
@@ -156,7 +156,7 @@ function KitMagiaContent({
               </p>
 
               <h2 className="mt-6 text-4xl font-bold leading-tight lg:text-6xl">
-                Undici giochi.
+                Dieci giochi.
                 <br />
                 Infinite sorprese.
               </h2>

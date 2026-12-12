@@ -134,11 +134,11 @@ export const products: Product[] = [
       "/images/products/kit-magia-4.jpg",
     ],
     shortDescription:
-      "Undici veri giochi di magia per stupire parenti e amici e diventare un vero mago.",
+      "Dieci veri giochi di magia per stupire parenti e amici e diventare un vero mago.",
     description:
-      "Il Kit Magia contiene 11 veri oggetti diversi con cui realizzare giochi di magia e incantare parenti e amici. Alcuni effetti sono facilissimi da imparare, ma mai banali; altri richiedono un po' di studio, allenamento e prove, come il classico gioco dei tre bussolotti. Il kit comprende anche video istruzioni e una lettera dedicata ai genitori, con pensieri poetici e riflessioni sul valore educativo dell'esibirsi: scoprire, mettersi alla prova, organizzarsi, mostrarsi davanti a un pubblico, superare l'ansia e sviluppare fiducia nelle proprie capacità. Adatto ai bambini dai 5 anni fino ai 200.",
+      "Il Kit Magia contiene 10 veri giochi di magia con cui incantare parenti e amici. Alcuni effetti sono facilissimi da imparare, ma mai banali; altri richiedono un po' di studio, allenamento e prove, come il classico gioco dei tre bussolotti. Il kit comprende anche video istruzioni e una lettera dedicata ai genitori, con pensieri poetici e riflessioni sul valore educativo dell'esibirsi: scoprire, mettersi alla prova, organizzarsi, mostrarsi davanti a un pubblico, superare l'ansia e sviluppare fiducia nelle proprie capacità. Adatto ai bambini dai 5 anni fino ai 200.",
     features: [
-      "11 veri giochi di magia",
+      "10 veri giochi di magia",
       "Video istruzioni incluse",
       "Lettera educativa per i genitori",
       "Adatto dai 5 ai 200 anni",
