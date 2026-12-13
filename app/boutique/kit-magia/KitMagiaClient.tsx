@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { addToCart } from "../../data/carts";
 import { Product, products } from "../../data/products";
+import ChristmasShippingNotice from "../../components/ChristmasShippingNotice";
 
 const kitMagia = products.find(
   (item) => item.id === "kit-magia"
@@ -115,6 +116,8 @@ function KitMagiaContent({
             <p className="mt-10 text-7xl font-black text-[#d4af37]">
               {formatPrice(product.price)}
             </p>
+
+            <ChristmasShippingNotice className="mt-6" />
 
             <p className="mt-10 text-xl leading-9 text-white/70">
               Dieci veri giochi di magia per imparare,

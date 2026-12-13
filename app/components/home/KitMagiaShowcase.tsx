@@ -5,6 +5,7 @@ import Link from "next/link";
 import { addToCart } from "../../data/carts";
 import { products } from "../../data/products";
 import Reveal from "./Reveal";
+import ChristmasShippingNotice from "../ChristmasShippingNotice";
 
 // Kit Magia in stile pagina prodotto: dati presi da app/data/products.ts.
 const SHIPPING_COST = 7; // stesso valore fisso usato in app/cart/page.tsx
@@ -93,6 +94,8 @@ export default function KitMagiaShowcase() {
           <p className="mt-3 text-lg text-white/60">
             + spedizione {formatPrice(SHIPPING_COST)}
           </p>
+
+          <ChristmasShippingNotice className="mx-auto mt-6 max-w-xl" />
 
           <div className="mx-auto mt-10 flex max-w-md flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
             <button
