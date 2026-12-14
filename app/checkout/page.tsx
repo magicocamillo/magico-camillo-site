@@ -20,7 +20,7 @@ const ORDER_CONFIRMATION_KEY = "magico-camillo-ultimo-ordine";
 export default function CheckoutPage() {
   const router = useRouter();
 
-  const [payment, setPayment] = useState("Bonifico bancario");
+  const [payment, setPayment] = useState("Carta di credito");
   const [items, setItems] = useState<CartItem[]>([]);
   const [sending, setSending] = useState(false);
 

@@ -6,10 +6,15 @@ import {
   getCart,
   removeFromCart,
   clearCart,
+  addToCart,
   CartItem,
 } from "../data/carts";
+import { products } from "../data/products";
 
 const SHIPPING_COST = 7;
+
+// Proposta "aggiungi anche il libro" sotto il riepilogo del carrello.
+const upsellBook = products.find((p) => p.id === "il-suono-delle-cose");
 
 export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -35,6 +40,19 @@ export default function CartPage() {
 
   function handleRemove(id: string) {
     removeFromCart(id);
+    setItems(getCart());
+  }
+
+  function handleAddBook() {
+    if (!upsellBook) return;
+
+    addToCart({
+      id: upsellBook.id,
+      name: upsellBook.name,
+      price: upsellBook.price,
+      quantity: 1,
+      image: upsellBook.image,
+    });
     setItems(getCart());
   }
 
@@ -159,6 +177,40 @@ export default function CartPage() {
                 </div>
               </div>
             </div>
+
+            {upsellBook && !items.some((item) => item.id === upsellBook.id) && (
+              <div className="mt-8 flex flex-col gap-5 rounded-3xl border border-[#d4af37]/30 bg-white/[0.03] p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-4">
+                  <img
+                    src={upsellBook.image}
+                    alt={upsellBook.name}
+                    className="h-20 w-20 shrink-0 rounded-2xl object-cover"
+                  />
+
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-[#d4af37]">
+                      Aggiungi anche
+                    </p>
+
+                    <h2 className="mt-1 text-lg font-semibold leading-snug">
+                      Il suono delle cose — Il libro con le bolle che non scoppiano
+                    </h2>
+
+                    <p className="mt-1 font-bold text-[#d4af37]">
+                      {formatPrice(upsellBook.price)}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleAddBook}
+                  className="w-full shrink-0 rounded-full border border-[#d4af37] px-6 py-3 font-semibold text-[#d4af37] transition hover:bg-[#d4af37] hover:text-black sm:w-auto"
+                >
+                  Aggiungi al carrello
+                </button>
+              </div>
+            )}
 
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
