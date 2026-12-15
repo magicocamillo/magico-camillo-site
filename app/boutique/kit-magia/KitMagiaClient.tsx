@@ -158,28 +158,43 @@ function KitMagiaContent({
                 Dentro la scatola
               </p>
 
-              <h2 className="mt-6 text-4xl font-bold leading-tight lg:text-6xl">
-                Dieci giochi.
+              <h2 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+                Non è una scatola di trucchi.
                 <br />
-                Infinite sorprese.
+                <span className="text-[#d4af37]">
+                  È la mia scuola di magia, da portare a casa.
+                </span>
               </h2>
             </div>
 
-            <div className="space-y-7 text-xl leading-9 text-white/70">
+            <div className="space-y-6 text-lg leading-8 text-white/70 sm:text-xl sm:leading-9">
               <p>
-                Alcuni giochi sono facilissimi da imparare, ma mai banali.
-                Permettono al bambino di ottenere subito un risultato
-                sorprendente e di sentirsi davvero un piccolo mago.
+                Il Kit Magia nasce con un&apos;idea precisa: pochi giochi, ma
+                veri. Dentro ci sono 10 veri giochi, scelti e dimostrati da un
+                mago vero, con materiali di qualità fatti per essere usati,
+                provati e riprovati a lungo. E sono giochi scelti con cura,
+                diversi da quelli che si trovano di solito nelle scatole in
+                commercio: quelli che un mago porta davvero in scena.
               </p>
 
               <p>
-                Altri richiedono un po&apos; di studio, allenamento e prove,
-                come il celebre gioco dei tre bussolotti.
+                Ogni gioco è spiegato nelle video istruzioni: il bambino
+                guarda, impara passo passo, si allena con i suoi tempi e poi fa
+                il suo piccolo spettacolo davanti a parenti e amici. Alcuni
+                giochi riescono subito e danno la gioia della prima meraviglia.
+                Altri chiedono un po&apos; di studio e allenamento, come il
+                celebre gioco dei tre bussolotti: è così che si diventa maghi
+                veri.
               </p>
 
               <p>
-                Le video istruzioni spiegano ogni passaggio con chiarezza,
-                permettendo al bambino di imparare secondo i propri tempi.
+                Nella scatola trovi anche una lettera per i genitori, sul
+                valore educativo di prepararsi, mettersi alla prova e mostrarsi
+                davanti a un pubblico.
+              </p>
+
+              <p className="font-semibold text-white">
+                Kit Magia: 30 € + 7 € di spedizione. Dai 5 ai 200 anni.
               </p>
             </div>
           </div>
