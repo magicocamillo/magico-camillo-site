@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { addToCart } from "../../data/carts";
 import { Product, products } from "../../data/products";
-import ChristmasShippingNotice from "../../components/ChristmasShippingNotice";
+import { trackPixel } from "../../lib/metaPixel";
 
 const kitMagia = products.find(
   (item) => item.id === "kit-magia"
@@ -13,6 +13,36 @@ const kitMagia = products.find(
 const suonoDelleCose = products.find(
   (item) => item.id === "il-suono-delle-cose"
 );
+
+const SHIPPING_COST = 7;
+
+// Cosa c'è nella scatola, letto dalla foto con tutti gli oggetti sul tavolo.
+// Da controllare e correggere i nomi se serve.
+const BOX_CONTENTS = [
+  "Fiore magico",
+  "Bacchetta magica",
+  "Fazzoletti di seta",
+  "Cubo e palline di spugna",
+  "Bussolotti colorati con palline",
+  "Dado magico",
+  "Scatolina trasparente con pallina",
+  "Coppetta con pallina",
+  "Video istruzioni (QR code nella scatola)",
+  "Lettera per i genitori",
+];
+
+// FOTO VERE DI BAMBINI CHE USANO LA SCATOLA.
+// Quando arrivano: metti il file in /public/images/bambini/ e aggiungi qui
+// una riga, per esempio:
+//   { src: "/images/bambini/foto-1.jpg", alt: "Una bambina prova un gioco" },
+// Finché l'elenco è vuoto la sezione non appare sul sito.
+const KID_PHOTOS: { src: string; alt: string }[] = [];
+
+// RECENSIONI VERE DEI GENITORI.
+// Quando arrivano, aggiungi qui una riga, per esempio:
+//   { name: "Giulia, mamma di Tommaso (7 anni)", text: "Testo della recensione" },
+// Finché l'elenco è vuoto la sezione non appare sul sito.
+const PARENT_REVIEWS: { name: string; text: string }[] = [];
 
 export default function KitMagiaClient() {
   if (!kitMagia) {
@@ -42,6 +72,20 @@ function KitMagiaContent({
   const [selectedImage, setSelectedImage] = useState(
     product.images?.[0] || product.image
   );
+
+  const totalPrice = product.price + SHIPPING_COST;
+
+  // Misurazione: visita della scheda prodotto (il carrello e l'acquisto
+  // sono già tracciati in addToCart, checkout e ordine confermato).
+  useEffect(() => {
+    trackPixel("ViewContent", {
+      content_ids: [product.id],
+      content_name: product.name,
+      content_type: "product",
+      value: product.price,
+      currency: "EUR",
+    });
+  }, [product]);
 
   function handleAddToCart() {
     addToCart({
@@ -117,21 +161,59 @@ function KitMagiaContent({
               {formatPrice(product.price)}
             </p>
 
-            <ChristmasShippingNotice className="mt-6" />
-
             <p className="mt-10 text-xl leading-9 text-white/70">
               Dieci veri giochi di magia per imparare,
               sorprendere parenti e amici e preparare il tuo primo piccolo
               spettacolo.
             </p>
 
+            <div className="mt-12 rounded-3xl border-2 border-[#d4af37] bg-[#d4af37]/10 px-6 py-5 text-center">
+              <p className="text-3xl font-black text-[#d4af37] sm:text-4xl">
+                Totale {formatPrice(totalPrice)}
+              </p>
+
+              <p className="mt-2 text-base text-white/80">
+                {formatPrice(product.price)} il kit +{" "}
+                {formatPrice(SHIPPING_COST)} di spedizione
+              </p>
+
+              <p className="mt-1 text-base font-semibold text-white">
+                Consegna di solito in 2 giorni lavorativi in tutta Italia
+                (isole escluse)
+              </p>
+            </div>
+
             <button
               type="button"
               onClick={handleAddToCart}
-              className="mt-12 w-full rounded-full bg-[#d4af37] px-10 py-6 text-2xl font-bold text-black transition duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(212,175,55,0.45)]"
+              className="mt-5 w-full rounded-full bg-[#d4af37] px-10 py-6 text-2xl font-bold text-black transition duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(212,175,55,0.45)]"
             >
               Acquista ora
             </button>
+
+            <ul className="mt-6 grid gap-3 text-sm text-white/70 sm:grid-cols-2">
+              <li className="flex items-center gap-2">
+                <span aria-hidden="true" className="text-[#d4af37]">✓</span>
+                Marchio CE sulla confezione
+              </li>
+              <li className="flex items-center gap-2">
+                <span aria-hidden="true" className="text-[#d4af37]">✓</span>
+                Pagamento sicuro con Stripe
+              </li>
+              <li className="flex items-center gap-2">
+                <span aria-hidden="true" className="text-[#d4af37]">✓</span>
+                Creato da un mago vero: Magico Camillo
+              </li>
+              <li className="flex items-center gap-2">
+                <span aria-hidden="true" className="text-[#d4af37]">✓</span>
+                Video istruzioni incluse
+              </li>
+            </ul>
+
+            <p className="mt-4 text-sm text-white/50">
+              Dai 5 anni. Contiene piccole parti: non adatto ai bambini sotto i
+              36 mesi.
+            </p>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {product.features.map((feature) => (
@@ -151,7 +233,51 @@ function KitMagiaContent({
           </div>
         </div>
 
-        <section className="mt-32 rounded-[40px] border border-[#d4af37]/20 bg-gradient-to-br from-[#151515] to-black p-8 lg:p-16">
+        <section className="mt-32 rounded-[40px] border border-white/10 bg-white/5 p-6 sm:p-8 lg:p-12">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+            <img
+              src={product.images[1] || product.image}
+              alt="Tutti gli oggetti del Kit Magia sul tavolo"
+              loading="lazy"
+              className="w-full rounded-3xl border border-white/10 object-cover"
+            />
+
+            <div>
+              <p className="uppercase tracking-[0.45em] text-[#d4af37]">
+                Cosa c&apos;è dentro
+              </p>
+
+              <ul className="mt-6 space-y-3 text-lg text-white/80">
+                {BOX_CONTENTS.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#d4af37]"
+                    />
+
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {product.images.length > 0 && (
+            <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {product.images.map((image) => (
+                <img
+                  key={image}
+                  src={image}
+                  alt={`Foto del ${product.name}`}
+                  loading="lazy"
+                  className="aspect-square w-full rounded-2xl border border-white/10 object-cover"
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="mt-24 rounded-[40px] border border-[#d4af37]/20 bg-gradient-to-br from-[#151515] to-black p-8 lg:p-16">
           <div className="grid gap-14 lg:grid-cols-2">
             <div>
               <p className="uppercase tracking-[0.45em] text-[#d4af37]">
@@ -260,6 +386,52 @@ function KitMagiaContent({
             Consigliato dai 5 ai 200 anni.
           </p>
         </section>
+
+        {KID_PHOTOS.length > 0 && (
+          <section className="mt-24 rounded-[40px] border border-white/10 bg-white/5 p-6 sm:p-8 lg:p-12">
+            <h2 className="text-center text-4xl font-bold lg:text-5xl">
+              I piccoli maghi al lavoro
+            </h2>
+
+            <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+              {KID_PHOTOS.map((photo) => (
+                <img
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="aspect-square w-full rounded-2xl border border-white/10 object-cover"
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {PARENT_REVIEWS.length > 0 && (
+          <section className="mt-24 rounded-[40px] border border-white/10 bg-white/5 p-6 sm:p-8 lg:p-12">
+            <h2 className="text-center text-4xl font-bold lg:text-5xl">
+              Cosa dicono i genitori
+            </h2>
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+              {PARENT_REVIEWS.map((review) => (
+                <figure
+                  key={review.name}
+                  className="rounded-3xl border border-white/10 bg-black/40 p-7"
+                >
+                  <blockquote className="text-lg leading-8 text-white/80">
+                    {review.text}
+                  </blockquote>
+
+                  <figcaption className="mt-5 font-semibold text-[#d4af37]">
+                    {review.name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {suonoDelleCose && (
           <section className="mt-24 rounded-[40px] border border-white/10 bg-white/5 p-6 sm:p-8 lg:p-12">
             <p className="text-center uppercase tracking-[0.45em] text-[#d4af37] sm:text-left">
@@ -298,6 +470,27 @@ function KitMagiaContent({
           </section>
         )}
       </section>
+
+      {/* Barra fissa su telefono: il pulsante di acquisto resta sempre raggiungibile. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#d4af37]/40 bg-black/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
+        <div className="mx-auto flex max-w-xl items-center gap-4">
+          <div className="leading-tight">
+            <p className="text-xl font-black text-[#d4af37]">
+              {formatPrice(totalPrice)}
+            </p>
+
+            <p className="text-xs text-white/60">spedizione inclusa</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="flex-1 rounded-full bg-[#d4af37] px-6 py-4 text-lg font-bold text-black"
+          >
+            Acquista ora
+          </button>
+        </div>
+      </div>
     </main>
   );
 }
