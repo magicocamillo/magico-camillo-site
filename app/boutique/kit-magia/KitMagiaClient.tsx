@@ -16,19 +16,18 @@ const suonoDelleCose = products.find(
 
 const SHIPPING_COST = 7;
 
-// Cosa c'è nella scatola, letto dalla foto con tutti gli oggetti sul tavolo.
-// Da controllare e correggere i nomi se serve.
+// I 10 giochi contenuti nella scatola (elenco confermato da Emanuele).
 const BOX_CONTENTS = [
-  "Fiore magico",
-  "Bacchetta magica",
-  "Fazzoletti di seta",
-  "Cubo e palline di spugna",
-  "Bussolotti colorati con palline",
-  "Dado magico",
-  "Scatolina trasparente con pallina",
-  "Coppetta con pallina",
-  "Video istruzioni (QR code nella scatola)",
-  "Lettera per i genitori",
+  "Apparizione del fiore dalla bacchetta",
+  "Bastone da apparizione",
+  "Foulard camaleonte",
+  "Palline di spugna",
+  "Penetrazione della moneta attraverso il fondo del bicchiere",
+  "Dado che sparisce e si appiattisce",
+  "Anforina magica",
+  "Corda spezzata e ricomposta",
+  "Pallina che penetra nella scatolina",
+  "Rompicapo molla e anello",
 ];
 
 // FOTO VERE DI BAMBINI CHE USANO LA SCATOLA.
