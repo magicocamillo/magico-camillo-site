@@ -347,10 +347,8 @@ export async function sendPaypalInstructionsEmail(
         </div>
 
         <p style="margin-top:16px;">
-          Ti chiediamo di inviare il pagamento come &laquo;Invio a amici e
-          familiari&raquo; (senza commissioni), oppure come pagamento per
-          beni/servizi se preferisci essere coperto dalla protezione acquisti
-          di PayPal.
+          Ti chiediamo di inviare il pagamento come &laquo;Beni e
+          servizi&raquo;.
         </p>
 
         <p style="margin-top:24px;">
