@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { priceOrder } from "../../lib/orderPricing";
 
 export const runtime = "nodejs";
 
@@ -51,56 +52,54 @@ function truncateText(value: string, maxLength: number): string {
   return value.length > maxLength ? `${value.slice(0, maxLength - 1)}…` : value;
 }
 
-type CheckoutItem = {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-  image?: string;
-};
-
 type CheckoutRequest = {
   cliente: Record<string, string>;
-  prodotti: CheckoutItem[];
-  spedizione: number;
+  prodotti: unknown;
 };
 
 export async function POST(request: Request) {
   try {
     const data = (await request.json()) as CheckoutRequest;
-    const { cliente, prodotti, spedizione } = data;
+    const { cliente } = data;
 
-    if (!Array.isArray(prodotti) || prodotti.length === 0) {
+    // Prezzi e spedizione si calcolano qui, mai dai valori del browser.
+    const order = priceOrder(data.prodotti);
+
+    if (!order) {
       return NextResponse.json(
-        { success: false, message: "Carrello vuoto." },
+        {
+          success: false,
+          message:
+            "Il carrello è vuoto o non è valido. Svuotalo e aggiungi di nuovo i prodotti.",
+        },
         { status: 400 }
       );
     }
 
+    const { prodotti, subtotale, spedizione } = order;
+
     const origin = request.headers.get("origin") || "https://magicocamillo.com";
 
-    const lineItems = prodotti.map((item) => ({
+    const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = prodotti.map((item) => ({
       price_data: {
         currency: "eur",
         product_data: {
           name: item.name,
-          images: item.image ? [`${origin}${item.image}`] : undefined,
+          images: [`${origin}${item.image}`],
         },
         unit_amount: Math.round(item.price * 100),
       },
       quantity: item.quantity,
     }));
 
-    if (spedizione > 0) {
-      lineItems.push({
-        price_data: {
-          currency: "eur",
-          product_data: { name: "Spese di spedizione", images: undefined },
-          unit_amount: Math.round(spedizione * 100),
-        },
-        quantity: 1,
-      });
-    }
+    lineItems.push({
+      price_data: {
+        currency: "eur",
+        product_data: { name: "Spese di spedizione" },
+        unit_amount: Math.round(spedizione * 100),
+      },
+      quantity: 1,
+    });
 
     // Nota libera dell'ordine: la tronchiamo subito, è il campo più a rischio
     // di far sforare il limite di 500 caratteri dei metadata di Stripe.
@@ -129,16 +128,12 @@ export async function POST(request: Request) {
     }));
 
     const quantitaTotale = prodotti.reduce((tot, item) => tot + item.quantity, 0);
-    const totaleProdotti = prodotti.reduce(
-      (tot, item) => tot + item.price * item.quantity,
-      0
-    );
 
     const prodottiMeta = toSafeMetadataJSON(prodottiCompatti, [
       {
         name: `Ordine (${prodotti.length} prodotti, quantità ${quantitaTotale})`,
         quantity: 1,
-        price: totaleProdotti,
+        price: subtotale,
       },
     ]);
 
@@ -152,6 +147,7 @@ export async function POST(request: Request) {
       metadata: {
         cliente: clienteMeta,
         prodotti: prodottiMeta,
+        spedizione: String(spedizione),
       },
     });
 

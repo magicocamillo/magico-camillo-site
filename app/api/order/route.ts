@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { priceOrder } from "../../lib/orderPricing";
 import {
   sendOrderConfirmationEmail,
   sendBankTransferInstructionsEmail,
@@ -6,14 +7,6 @@ import {
 } from "./send-order-email";
 
 export const runtime = "nodejs";
-
-type OrderProduct = {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-  image?: string;
-};
 
 type OrderCustomer = {
   nome: string;
@@ -31,31 +24,24 @@ type OrderCustomer = {
 
 type OrderRequest = {
   cliente: OrderCustomer;
-  prodotti: OrderProduct[];
-  subtotale: number;
-  spedizione: number;
-  totale: number;
+  prodotti: unknown;
   pagamento: string;
 };
+
+// La carta passa solo da Stripe: qui non deve poter arrivare un ordine che
+// risulti "Carta di credito" senza essere stato pagato.
+const ALLOWED_PAYMENTS = ["Bonifico bancario", "PayPal"];
 
 export async function POST(request: Request) {
   try {
     const data = (await request.json()) as OrderRequest;
 
-    const {
-      cliente,
-      prodotti,
-      subtotale,
-      spedizione,
-      totale,
-      pagamento,
-    } = data;
+    const { cliente, pagamento } = data;
 
-    if (
-      !cliente ||
-      !Array.isArray(prodotti) ||
-      prodotti.length === 0
-    ) {
+    // Prezzi e spedizione si calcolano qui, mai dai valori del browser.
+    const order = priceOrder(data.prodotti);
+
+    if (!cliente || !order || !ALLOWED_PAYMENTS.includes(pagamento)) {
       return NextResponse.json(
         {
           success: false,
@@ -64,6 +50,8 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
+    const { prodotti, subtotale, spedizione, totale } = order;
 
     const emailResult = await sendOrderConfirmationEmail({
       cliente,
@@ -127,6 +115,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       message: "Ordine inviato correttamente.",
+      ordine: order,
     });
   } catch (error) {
     console.error("Errore API ordine:", error);

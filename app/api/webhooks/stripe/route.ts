@@ -6,6 +6,7 @@ import {
   type OrderCustomer,
   type OrderProduct,
 } from "../../order/send-order-email";
+import { SHIPPING_COST } from "../../../lib/orderPricing";
 
 export const runtime = "nodejs";
 
@@ -76,8 +77,13 @@ export async function POST(request: Request) {
       );
 
       const totale = (session.amount_total ?? 0) / 100;
-      const subtotale = (session.amount_subtotal ?? 0) / 100;
-      const spedizione = totale - subtotale;
+
+      // Per Stripe la spedizione e' una riga come le altre, quindi e' gia'
+      // dentro amount_subtotal: la leggiamo dai metadata scritti dal checkout.
+      // Le sessioni create prima di questa modifica non hanno il campo.
+      const spedizione = Number(session.metadata?.spedizione ?? SHIPPING_COST);
+      const subtotale =
+        ((session.amount_total ?? 0) - Math.round(spedizione * 100)) / 100;
 
       const orderData = {
         cliente,

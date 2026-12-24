@@ -115,7 +115,6 @@ export default function CheckoutPage() {
           body: JSON.stringify({
             cliente,
             prodotti: items,
-            spedizione: shipping,
           }),
         });
 
@@ -143,9 +142,6 @@ export default function CheckoutPage() {
     const order = {
       cliente,
       prodotti: items,
-      subtotale: subtotal,
-      spedizione: shipping,
-      totale: finalTotal,
       pagamento: payment,
     };
 
@@ -165,6 +161,12 @@ export default function CheckoutPage() {
       let result: {
         success?: boolean;
         message?: string;
+        ordine?: {
+          prodotti: CartItem[];
+          subtotale: number;
+          spedizione: number;
+          totale: number;
+        };
       } = {};
 
       if (responseText) {
@@ -190,10 +192,10 @@ export default function CheckoutPage() {
         cognome: form.cognome,
         email: form.email,
         pagamento: payment,
-        prodotti: items,
-        subtotale: subtotal,
-        spedizione: shipping,
-        totale: finalTotal,
+        prodotti: result.ordine?.prodotti ?? items,
+        subtotale: result.ordine?.subtotale ?? subtotal,
+        spedizione: result.ordine?.spedizione ?? shipping,
+        totale: result.ordine?.totale ?? finalTotal,
         data: new Date().toISOString(),
       };
 
